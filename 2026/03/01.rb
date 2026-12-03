@@ -1,5 +1,5 @@
-file = "sample_input.txt"
-# file = "input.txt"
+# file = "sample_input.txt"
+file = "input.txt"
 INPUT = File.read(file).lines.to_a.map{|d| d.chomp.chars}
 TREE = ?#
 
@@ -39,6 +39,7 @@ end
 total = 0
 INPUT.each.with_index do |row, y|
   row.each.with_index do |value, x|
+    next if value != TREE
     possible_second_corners = find_all_possible_to_right(row, x)
     possible_second_corners.each do |second_corner|
       total += 1 if check_for_other_two_corners(y, x, second_corner)      

@@ -62,16 +62,6 @@ def check_for_other_two_diag_corners(y, x, second_corner, all_tree_pts)
   end
   return results
 end
-total = 0
-# total regular squares
-INPUT.each.with_index do |row, y|
-  row.each.with_index do |value, x|
-    possible_second_corners = find_all_possible_to_right(row, x)
-    possible_second_corners.each do |second_corner|
-      total += 1 if check_for_other_two_corners(y, x, second_corner)      
-    end
-  end
-end
 
 all_tree_pts = []
 INPUT.each.with_index do |row, y|
@@ -81,8 +71,19 @@ INPUT.each.with_index do |row, y|
 end
 
 res = []
+total = 0
+# total regular squares
 INPUT.each.with_index do |row, y|
   row.each.with_index do |value, x|
+    next if value != TREE
+    
+    # regular
+    possible_second_corners = find_all_possible_to_right(row, x)
+    possible_second_corners.each do |second_corner|
+      total += 1 if check_for_other_two_corners(y, x, second_corner)      
+    end
+    
+    # diag
     possible_second_corners_diag = find_all_possible_diag(y, x)
     possible_second_corners_diag.each do |second_corner|
       other_possible_two_points = check_for_other_two_diag_corners(y, x, second_corner, all_tree_pts)   
