@@ -41,9 +41,8 @@ end
 
 def is_a_square?(pts)
   res = pts.map {|pt|
-    other_pts = (pts - pt)
     dists = Set.new
-    other_pts.each do |opt|
+    pts.each do |opt|
       dists << check_dist(pt,opt)
     end
     dists.sort
@@ -53,11 +52,11 @@ end
 
 def check_for_other_two_diag_corners(y, x, second_corner, all_tree_pts)
   dist = check_dist([y,x],second_corner)
-  look_at = all_tree_pts - [[y,x], second_corner]
   results = []
-  look_at.each do |pt| 
+  all_tree_pts.each do |pt| 
     ndist = check_dist([y,x],pt)
     zdist = check_dist(second_corner,pt)
+    next if ndist == 0.0 || zdist == 0.0
     results << pt if ndist == dist  || zdist == dist
   end
   return results
