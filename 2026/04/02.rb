@@ -1,6 +1,6 @@
 # file = 'sample_input.txt'
 file = 'input.txt'
-input = File.read(file).lines.to_a.map { |l| l.chomp }.join.chars
+input = File.read(file).lines.to_a.map(&:chomp).join.chars
 
 DEBUG = false
 WILDCARD = '?'
@@ -36,18 +36,17 @@ def find_shortest(oline)
   res = nil
   (1..oline.size).each do |window|
     next if found
+
     puts "WindowSize=#{window}"
     line = Marshal.load(Marshal.dump(oline))
     possible_substrings = []
     possible_substrings << line.shift(window) until line.empty?
     possible_substrings.each do |sub|
       next if found
-      next if sub == [WILDCARD]
       next if sub.all? { |v| v == WILDCARD }
       next if sub.size < (oline.uniq - [WILDCARD]).size
 
       pp ['trying', sub.join, sub.size] if DEBUG
-      repeat_til_length(sub.join, oline.size)
       next unless possible_substrings.all? do |c|
         c.size < window || matches(repeat_til_length(c.join, oline.size), oline)
       end

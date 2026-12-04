@@ -42,7 +42,6 @@ def find_shortest(oline)
     possible_substrings << line.shift(window) until line.empty?
     possible_substrings.each do |sub|
       next if found
-      next if sub == [WILDCARD]
       next if sub.all? { |v| v == WILDCARD }
       next if sub.size < (oline.uniq - [WILDCARD]).size
 
